@@ -1,0 +1,6 @@
+---
+// A station node on the route rail. Filled when its section reaches a third of the screen (effect 2).
+interface Props { kind?: "route" | "field" | "offer"; class?: string; }
+const { kind = "route", class: cls } = Astro.props;
+---
+<span class:list={["node", `node--${kind}`, cls]} data-node aria-hidden="true"></span>

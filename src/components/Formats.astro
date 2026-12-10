@@ -1,0 +1,93 @@
+---
+// Two tracks of the route: «Онлайн у своєму темпі» / «Повний день» (R-003, R-005).
+// 1440: two columns with the same rows. Phone with JS: tabs (effect 3). Without JS: both tracks one under another.
+import Section from "./Section.astro";
+import TgButton from "./TgButton.astro";
+import Node from "./Node.astro";
+import FutureLink from "./FutureLink.astro";
+import { SOON } from "../data/site";
+
+const tracks = [
+  {
+    id: "track-online",
+    tab: "У своєму темпі",
+    title: "Онлайн у своєму темпі",
+    lede: "Власна платформа, без груп і жорсткого розкладу, до 5 живих занять на тиждень.",
+    rows: [
+      { label: "Скільки годин на день", value: "~8 або 4", note: "години на день, як вам зручно" },
+      { label: "Скільки триває", value: "4 або 6–8 міс.", note: "залежно від годин на день" },
+      { label: "Як платити", value: "Пакет", note: "Trial на перший місяць, далі Premium або VIP" },
+    ],
+    prices: [
+      { name: "Trial", value: "3 000 грн" },
+      { name: "Premium", value: "27 000 грн" },
+      { name: "VIP", value: "32 000 грн" },
+    ],
+    priceNote: "Fullstack, JavaScript, Java, Python, Frontend. QA/QC: від 9 000 грн.",
+    cta: "Написати в Telegram",
+  },
+  {
+    id: "track-fullday",
+    tab: "Повний день",
+    title: "Повний день з оплатою після працевлаштування",
+    lede: "Для новачків і початківців, які можуть вчитися повний день.",
+    rows: [
+      { label: "Скільки годин на день", value: "від 8", note: "годин на день" },
+      { label: "Скільки триває", value: "4 міс.", note: "960 навчальних годин" },
+      { label: "Як платити", value: "Після працевлаштування", note: "фіксована сума з розтермінуванням, без відсотків від зарплати" },
+    ],
+    prices: [
+      { name: "Залежно від напряму", value: "52 000 або 63 000 грн" },
+    ],
+    priceNote: "Сплачуєте після працевлаштування.",
+    cta: "Написати в Telegram",
+  },
+];
+---
+<Section id="formats" class="formats well" rec="R-003,R-005">
+  <div class="shell route">
+    <header class="sec-head station">
+      <Node />
+      <h2>Два темпи до однієї мети</h2>
+      <p class="sec-lede">Оберіть, скільки часу на день ви готові вчитися і як вам зручніше платити.</p>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="Формат навчання" data-tabs hidden>
+      {tracks.map((t, i) => (
+        <button class="tabs__tab" type="button" role="tab" id={`${t.id}-tab`} aria-controls={t.id} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>{t.tab}</button>
+      ))}
+      <span class="tabs__ink" aria-hidden="true"></span>
+    </div>
+
+    <div class="tracks" data-tracks>
+      {tracks.map((t) => (
+        <article class="track" id={t.id} aria-labelledby={`${t.id}-title`} data-track>
+          <span class="track__node" aria-hidden="true"></span>
+          <h3 class="track__title" id={`${t.id}-title`}>{t.title}</h3>
+          <p class="track__lede">{t.lede}</p>
+          <dl class="track__rows">
+            {t.rows.map((r) => (
+              <div class="track__row">
+                <dt>{r.label}</dt>
+                <dd><span class="track__value">{r.value}</span> <span class="track__note">{r.note}</span></dd>
+              </div>
+            ))}
+            <div class="track__row track__row--price">
+              <dt>Скільки коштує</dt>
+              <dd>
+                <ul class="prices" role="list">
+                  {t.prices.map((p) => <li><span class="prices__name">{p.name}</span> <span class="prices__value">{p.value}</span></li>)}
+                </ul>
+                <span class="track__note">{t.priceNote}</span>
+              </dd>
+            </div>
+          </dl>
+          <div class="track__actions">
+            <TgButton label={t.cta} block rec="R-011,R-005" />
+            {t.id === "track-fullday" && <FutureLink note={SOON} class="link-soon">Умови формату</FutureLink>}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</Section>

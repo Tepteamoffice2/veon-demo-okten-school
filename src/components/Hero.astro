@@ -1,0 +1,34 @@
+---
+import Section from "./Section.astro";
+import TgButton from "./TgButton.astro";
+import Node from "./Node.astro";
+import Icon from "./Icon.astro";
+import { phones } from "../data/site";
+---
+<Section id="hero" class="hero on-field" rec="R-004,G-R002,M-R003">
+  <div class="shell route route--field route--draw hero__shell">
+    <div class="hero__body">
+      <h1 class="hero__title">Школа програмування, яка веде до першого офера</h1>
+      <p class="hero__lede">Онлайн у своєму темпі або повний день з оплатою після працевлаштування.</p>
+      <div class="hero__actions station">
+        <Node kind="field" class="node--start" />
+        <TgButton size="lg" class="hero__tg" />
+        <a class="hero__phone" href={phones[0].href}>
+          <Icon name="phone" size={20} />
+          <span>{phones[0].display}</span>
+        </a>
+        <a class="link-quiet" href="#directions">Обрати напрям</a>
+      </div>
+    </div>
+    <ul class="hero__facts" role="list">
+      <li class="fact">
+        <span class="fact__big">З 2016 року</span>
+        <span class="fact__cap">Okten School навчає програмуванню</span>
+      </li>
+      <li class="fact">
+        <span class="fact__big">544</span>
+        <span class="fact__cap">випускники з офером у 2025 році, за статистикою школи</span>
+      </li>
+    </ul>
+  </div>
+</Section>

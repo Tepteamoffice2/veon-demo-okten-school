@@ -1,0 +1,42 @@
+---
+// Real stories from the school's video reviews (names and titles as on the client's site), typography instead of stock photos (R-009).
+import Section from "./Section.astro";
+import Node from "./Node.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { stories, socials, SOON } from "../data/site";
+const youtube = socials.find((s) => s.name === "YouTube")!;
+---
+<Section id="stories" class="stories well" rec="R-009,S-R009">
+  <div class="shell route">
+    <header class="sec-head station">
+      <Node />
+      <h2>Історії випускників і роботодавців</h2>
+      <p class="sec-lede">Випускники і компанії розповідають про навчання та перший найм у відеовідгуках на YouTube-каналі школи.</p>
+    </header>
+
+    <div class="stories__grid">
+      <article class="employer">
+        <h3 class="employer__name">Visarsoft</h3>
+        <p class="employer__kind">Відгук роботодавця про випускників школи</p>
+        <p class="employer__fact"><span class="employer__num">18</span> <span>випускників Okten School найняла компанія</span></p>
+      </article>
+
+      <ol class="story-list" role="list">
+        {stories.map((s) => (
+          <li class="story">
+            <h3 class="story__name">{s.name}</h3>
+            <p class="story__title">{s.title}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="stories__links">
+      <a class="btn btn--ghost" href={youtube.href} target="_blank" rel="noopener">
+        <Icon name="external" size={20} /><span>Усі відео на YouTube</span>
+      </a>
+      <FutureLink note={SOON} class="link-soon">Усі відгуки</FutureLink>
+    </div>
+  </div>
+</Section>

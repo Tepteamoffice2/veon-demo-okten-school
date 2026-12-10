@@ -1,0 +1,11 @@
+---
+// The one primary action of the page: a conversation with the school in Telegram (R-011).
+import Icon from "./Icon.astro";
+import { telegram } from "../data/site";
+interface Props { label?: string; size?: "md" | "lg"; block?: boolean; class?: string; rec?: string; }
+const { label = "Написати в Telegram", size = "md", block = false, class: cls, rec = "R-011" } = Astro.props;
+---
+<a class:list={["btn btn--tg", `btn--${size}`, { "btn--block": block }, cls]} href={telegram.href} target="_blank" rel="noopener" data-rec={rec}>
+  <Icon name="telegram" size={size === "lg" ? 24 : 20} />
+  <span>{label}</span>
+</a>

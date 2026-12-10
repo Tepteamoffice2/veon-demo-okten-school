@@ -1,0 +1,9 @@
+---
+// Phone only: sticky bottom panel Telegram / Подзвонити after the first screen, hidden while #contacts is visible (R-007).
+import Icon from "./Icon.astro";
+import { telegram, phones } from "../data/site";
+---
+<div class="dock" data-dock data-rec="R-007,R-011">
+  <a class="btn btn--tg dock__tg" href={telegram.href} target="_blank" rel="noopener"><Icon name="telegram" size={20} /><span>Telegram</span></a>
+  <a class="btn btn--ghost dock__call" href={phones[0].href}><Icon name="phone" size={20} /><span>Подзвонити</span></a>
+</div>

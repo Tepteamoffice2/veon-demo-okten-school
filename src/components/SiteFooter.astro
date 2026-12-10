@@ -1,0 +1,38 @@
+---
+// Footer on the well, not dark: anchors, future pages (FutureLink), contacts by city, socials, legal name.
+import Logo from "./Logo.astro";
+import FutureLink from "./FutureLink.astro";
+import { nav, phones, email, socials, legalName, SOON } from "../data/site";
+const pages = ["Курси", "Повний день", "Статистика працевлаштувань", "Відгуки випускників", "Відгуки роботодавців", "Про школу", "Блог", "Контакти", "Політика конфіденційності"];
+---
+<footer class="site-footer">
+  <div class="shell footer-shell">
+    <div class="footer__brand">
+      <a class="brand brand--ink" href="#top" aria-label="Okten School, на початок сторінки">
+        <Logo size={40} />
+        <span class="brand__name">Okten School</span>
+      </a>
+      <p class="footer__line">Школа програмування з 2016 року. Львів, Київ, онлайн.</p>
+    </div>
+    <nav class="footer__col" aria-label="Розділи головної">
+      <h2 class="footer__title">На цій сторінці</h2>
+      <ul role="list">{nav.map((n) => <li><a class="footer__link" href={n.href}>{n.label}</a></li>)}</ul>
+    </nav>
+    <div class="footer__col">
+      <h2 class="footer__title">Сторінки</h2>
+      <ul role="list">{pages.map((p) => <li><FutureLink note={SOON} class="footer__link footer__link--soon">{p}</FutureLink></li>)}</ul>
+    </div>
+    <div class="footer__col">
+      <h2 class="footer__title">Зв’язок</h2>
+      <ul role="list">
+        {phones.map((p) => <li><a class="footer__link" href={p.href}>{p.display}</a> <span class="footer__cap">{p.city}</span></li>)}
+        <li><a class="footer__link" href={email.href}>{email.display}</a></li>
+        {socials.map((s) => <li><a class="footer__link" href={s.href} target="_blank" rel="noopener">{s.name}</a></li>)}
+      </ul>
+    </div>
+  </div>
+  <div class="shell footer__legal">
+    <p>{legalName}</p>
+    <p>© 2026 Okten School</p>
+  </div>
+</footer>

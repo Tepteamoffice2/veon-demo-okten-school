@@ -1,0 +1,80 @@
+/* Hallmark · theme: custom · idea: "Одна лінія від першого повідомлення в Telegram до першого офера — і два темпи, щоб її пройти" · vibe: "спокійний маршрут, факти, синє поле, сигнал" · job: join · posture: committed · axes: light/geometric-sans/chromatic-orange · paper #F3F5F9 · field #1E50B8 · accent #FF9638 · faces: Geologica, Onest · hero: синє поле, лінія від логотипа до кнопки Telegram, H1 зліва · nav: логотип, 5 якорів, телефон, Telegram · footer: колодязь, контакти по містах · signature: синя лінія маршруту, дві колії форматів, помаранчева станція «Офер» · imagery: логотип клієнта, решта типографіка · shape: route-rail · genre: editorial · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V4 · weakest: P, the route line could read as decoration; tied every node to a real step of the school (formats split, path stations, Офер in orange) instead of adding ornament */
+/* Hallmark · dismissed 49 · the header Telegram link holds two alternative labels, one shown per breakpoint, and .btn and .header-tg set white-space: nowrap in site.css */
+/* Hallmark · answered F20 · the hero action row holds the Telegram button, the phone and «Обрати напрям»; the rail node is absolutely placed, the row is one line at 1440 */
+/* Hallmark · dismissed F25 · the full-day track is a second tab on phones (concept effect 3), the same words are one tap away */
+/* Client design tokens: from design/concept.md (veon-concept: colors, fonts). */
+:root {
+  /* Colour: palette from concept.md §8 */
+  --color-bg: #F3F5F9;          /* paper */
+  --color-surface: #E3E9F2;     /* well: #formats, #stories, footer */
+  --color-text: #0D1830;        /* ink */
+  --color-muted: #4A5670;       /* secondary text on paper */
+  --color-primary: #1E50B8;     /* Okten blue field, links, focus on paper */
+  --color-route: #2F7FE0;       /* route line and station nodes */
+  --color-accent: #FF9638;      /* signal: Telegram button, station «Офер» */
+  --color-accent-ink: #0D1830;  /* text on accent */
+  --color-on-field: #F3F5F9;    /* text on blue field */
+  --color-on-field-muted: #C9D8F5;
+  --color-rule: color-mix(in oklab, #0D1830 16%, #F3F5F9);
+  --color-rule-field: color-mix(in oklab, #C9D8F5 38%, #1E50B8);
+  --color-accent-hover: color-mix(in oklab, #FF9638 86%, #0D1830);
+  --color-primary-hover: color-mix(in oklab, #1E50B8 82%, #0D1830);
+  --color-shadow: color-mix(in oklab, #0D1830 18%, transparent);
+
+  /* Type */
+  --font-display: "Geologica", "Onest", system-ui, sans-serif;
+  --font-body: "Onest", system-ui, sans-serif;
+  --text-xs: 0.875rem;   /* 14 */
+  --text-base: 1.0625rem;/* 17 */
+  --text-md: 1.3125rem;  /* 21 */
+  --text-lg: 1.6875rem;  /* 27 */
+  --text-xl: 2.125rem;   /* 34 */
+  --text-section: clamp(2rem, 1.4rem + 2.2vw, 3rem); /* 32 → 48 */
+  --text-hero: clamp(2.75rem, 1.2rem + 5.2vw, 5.5rem);
+  --lh-body: 1.6;
+  --lh-head: 1.06;
+  --track-head: -0.02em;
+
+  /* Space: 4/8 scale */
+  --space-1: 0.25rem;  /* 4 */
+  --space-2: 0.5rem;   /* 8 */
+  --space-3: 0.75rem;  /* 12 */
+  --space-4: 1rem;     /* 16 */
+  --space-5: 1.5rem;   /* 24 */
+  --space-6: 2.5rem;   /* 40 */
+  --space-7: 4rem;     /* 64 */
+  --space-8: 6rem;     /* 96 */
+  --space-9: 9rem;     /* 144 */
+  --space-section: clamp(4.5rem, 2.6rem + 6vw, 9rem); /* 72 → 144 */
+  --space-section-tight: clamp(4.5rem, 3rem + 4.6vw, 7.5rem); /* 72 → 120 */
+
+  /* Layout */
+  --container: 1360px;
+  --gutter: 1rem;
+  --gap: 1rem;
+  --gutter-l: 0.5rem;  /* left page edge before the rail */
+  --rail: 1rem;        /* rail column that carries the route line */
+  --rail-gap: 0.5rem;  /* rail → content */
+  --space: var(--gutter);
+  --route-w: 2px;
+  --node: 0.875rem;
+  --header-h: 4rem;
+  --control-h: 3.25rem; /* 52 */
+  --radius: 6px;
+  --radius-lg: 10px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --dur-fast: 120ms;
+  --dur-mid: 220ms;
+  --dur: 420ms;
+  --dur-line: 500ms;
+}
+@media (min-width: 768px) {
+  :root { --gutter: 1.5rem; --gutter-l: 1.5rem; --rail: 3rem; --rail-gap: 1rem; --gap: 1rem; --route-w: 3px; --node: 1rem; --dur-line: 700ms; --header-h: 4.5rem; }
+}
+@media (min-width: 1200px) {
+  :root { --gutter: 2.5rem; --gutter-l: 2.5rem; --rail: 5.5rem; --rail-gap: 1.5rem; --gap: 1.5rem; --node: 1.125rem; --header-h: 5rem; }
+}

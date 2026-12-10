@@ -1,0 +1,31 @@
+---
+// Accordion on native <details>: works without JS, first question open. Answers only from client.json facts.
+import Section from "./Section.astro";
+import Node from "./Node.astro";
+import Icon from "./Icon.astro";
+import { faq } from "../data/site";
+---
+<Section id="faq" class="faq paper">
+  <div class="shell route">
+    <div class="faq__grid">
+      <header class="sec-head station faq__head">
+        <Node />
+        <h2>Питання про навчання та оплату</h2>
+        <p class="sec-lede">Не знайшли відповіді? Напишіть консультанту в Telegram.</p>
+      </header>
+      <div class="faq__list">
+        {faq.map((f, i) => (
+          <details class="qa" open={i === 0}>
+            <summary class="qa__q">
+              <h3 class="qa__title">{f.q}</h3>
+              <span class="qa__icon"><Icon name="plus" size={22} /></span>
+            </summary>
+            <div class="qa__a">
+              {f.a.map((p) => <p>{p}</p>)}
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </div>
+</Section>

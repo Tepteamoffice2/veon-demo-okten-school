@@ -1,0 +1,57 @@
+---
+// Okten School homepage (VEON DEMO). Concept: design/concept.md, structure: ux/demo-home.md.
+import Base from "../layouts/Base.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import Hero from "../components/Hero.astro";
+import Formats from "../components/Formats.astro";
+import Directions from "../components/Directions.astro";
+import Results from "../components/Results.astro";
+import Path from "../components/Path.astro";
+import Stories from "../components/Stories.astro";
+import Faq from "../components/Faq.astro";
+import Contacts from "../components/Contacts.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import Dock from "../components/Dock.astro";
+import { phones, email, campuses, socials, faq } from "../data/site";
+
+const title = "Курси програмування з працевлаштуванням — Okten School";
+const description = "Онлайн-курси програмування і QA у своєму темпі або повний день з оплатою після працевлаштування. Fullstack, JavaScript, Java, Python, Frontend, QA.";
+
+const org = {
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  name: "Okten School",
+  logo: "/img/okten-logo.png",
+  foundingDate: "2016",
+  telephone: phones.map((p) => "+38" + p.display.replace(/\s/g, "")),
+  email: email.display,
+  address: campuses.map((c) => ({ "@type": "PostalAddress", addressLocality: c.city, streetAddress: c.address, addressCountry: "UA" })),
+  sameAs: socials.map((s) => s.href),
+};
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a.join(" ") } })),
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <Fragment slot="head">
+    <script type="application/ld+json" data-rec="S-R011" set:html={JSON.stringify(org)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  </Fragment>
+  <SiteHeader slot="header" />
+  <Hero />
+  <Formats />
+  <Directions />
+  <Results />
+  <Path />
+  <Stories />
+  <Faq />
+  <Contacts />
+  <SiteFooter slot="footer" />
+  <Dock slot="footer" />
+</Base>
+
+<script>
+  import "../scripts/page.ts";
+</script>

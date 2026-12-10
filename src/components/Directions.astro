@@ -1,0 +1,40 @@
+---
+// Index of 6 directions, rows not cards (R-006, I-004, I-007). Each row is a future course page.
+import Section from "./Section.astro";
+import TgButton from "./TgButton.astro";
+import Node from "./Node.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { directions, SOON } from "../data/site";
+---
+<Section id="directions" class="directions paper" rec="R-006">
+  <div class="shell route">
+    <header class="sec-head station">
+      <Node />
+      <h2>Шість напрямів для старту в IT</h2>
+      <p class="sec-lede">Тривалість залежить від того, скільки годин на день ви вчитеся.</p>
+    </header>
+
+    <ol class="dir-index" role="list">
+      {directions.map((d) => (
+        <li>
+          <FutureLink note={SOON} class="dir-row" as="div">
+            <h3 class="dir-row__name">{d.name}</h3>
+            <p class="dir-row__stack">{d.stack}</p>
+            <p class="dir-row__term"><span class="dir-row__num">{d.fast.term}</span> <span class="dir-row__note">{d.fast.note}</span></p>
+            <p class="dir-row__term"><span class="dir-row__num">{d.calm.term}</span> <span class="dir-row__note">{d.calm.note}</span></p>
+            <span class="dir-row__go"><Icon name="arrow" size={22} /></span>
+          </FutureLink>
+        </li>
+      ))}
+    </ol>
+
+    <div class="help-row">
+      <div class="help-row__text">
+        <h3 class="help-row__title">Не знаєте, що обрати?</h3>
+        <p>Консультант допоможе обрати напрям під ваші цілі. В онлайн-форматі змінити напрям можна безкоштовно.</p>
+      </div>
+      <TgButton rec="R-006,R-011" />
+    </div>
+  </div>
+</Section>

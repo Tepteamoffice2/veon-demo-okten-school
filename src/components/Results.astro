@@ -1,0 +1,55 @@
+---
+// One source of proof: the school's statistics page (C-009) and hires by company (C-011). No other numbers (I-001, R-001).
+import Section from "./Section.astro";
+import Node from "./Node.astro";
+import FutureLink from "./FutureLink.astro";
+import { hires, SOON } from "../data/site";
+const max = Math.max(...hires.map((h) => h.count));
+---
+<Section id="results" class="results paper" rec="R-009">
+  <div class="shell route">
+    <header class="sec-head station">
+      <Node />
+      <h2>Де працюють наші випускники</h2>
+    </header>
+
+    <div class="results__grid">
+      <div class="results__years">
+        <dl class="years">
+          <div class="years__row">
+            <dt>Випускників з офером у 2025 році</dt>
+            <dd class="years__num">544</dd>
+          </div>
+          <div class="years__row">
+            <dt>Випускників з офером у 2024 році</dt>
+            <dd class="years__num">574</dd>
+          </div>
+          <div class="years__row years__row--half">
+            <dt>Середній термін до офера</dt>
+            <dd class="years__mid">1–3 міс.</dd>
+          </div>
+          <div class="years__row years__row--half">
+            <dt>Компаній-роботодавців</dt>
+            <dd class="years__mid">47</dd>
+          </div>
+        </dl>
+        <p class="source">За даними сторінки статистики школи, 2025.</p>
+        <FutureLink note={SOON} class="link-soon">Повна статистика</FutureLink>
+      </div>
+
+      <figure class="register">
+        <figcaption class="register__cap">Скільки випускників Okten School найняли компанії</figcaption>
+        <ol class="register__list" role="list">
+          {hires.map((h) => (
+            <li class="register__row" style={`--share:${(h.count / max).toFixed(3)}`}>
+              <span class="register__company">{h.company}</span>
+              <span class="register__bar" aria-hidden="true"></span>
+              <span class="register__count">{h.count}</span>
+            </li>
+          ))}
+        </ol>
+        <p class="source">За даними головної сторінки школи.</p>
+      </figure>
+    </div>
+  </div>
+</Section>

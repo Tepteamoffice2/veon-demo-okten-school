@@ -1,0 +1,24 @@
+---
+// The route converges: four stations from the school's own process; the last one is «Офер» in orange (signature).
+import Section from "./Section.astro";
+import Node from "./Node.astro";
+import { stations } from "../data/site";
+---
+<Section id="path" class="path paper">
+  <div class="shell route route--path">
+    <header class="sec-head station">
+      <Node />
+      <h2>Чотири кроки до першого офера</h2>
+      <p class="sec-lede">Від першого повідомлення консультанту до запрошення на роботу.</p>
+    </header>
+    <ol class="stations" role="list" aria-label="Схема маршруту навчання">
+      {stations.map((s, i) => (
+        <li class:list={["stop", { "stop--offer": i === stations.length - 1 }]}>
+          <Node kind={i === stations.length - 1 ? "offer" : "route"} class="stop__node" />
+          <h3 class="stop__name">{s.name}</h3>
+          <p class="stop__text">{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</Section>

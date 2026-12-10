@@ -1,0 +1,66 @@
+---
+// Header: logo + name, 5 anchors in one line, «Про школу» and «RU» as FutureLink, phone, Telegram (R-007, R-008).
+// Without JS: solid blue field everywhere (readable). With JS: turns to paper once the hero is scrolled past.
+import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { nav, phones, telegram, SOON } from "../data/site";
+---
+<header class="site-header on-field" data-header data-rec="R-007,R-008">
+  <div class="shell header-shell">
+    <a class="brand" href="#top" aria-label="Okten School, на початок сторінки">
+      <Logo size={40} eager />
+      <span class="brand__name">Okten School</span>
+    </a>
+    <nav class="main-nav" aria-label="Основна навігація">
+      <ul role="list">
+        {nav.map((item) => <li><a class="nav-link" href={item.href}>{item.label}</a></li>)}
+        <li><FutureLink note={SOON} class="nav-link nav-link--soon">Про школу</FutureLink></li>
+        <li><FutureLink note={SOON} class="nav-link nav-link--soon"><span lang="ru">RU</span></FutureLink></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a class="header-phone" href={phones[0].href}>{phones[0].display}</a>
+      <a class="btn btn--tg btn--sm header-tg" href={telegram.href} target="_blank" rel="noopener" aria-label="Написати в Telegram" data-rec="R-011,R-007">
+        <Icon name="telegram" size={20} />
+        <span class="header-tg__label">Написати в Telegram</span>
+        <span class="header-tg__short">Telegram</span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-open>
+        <Icon name="menu" size={24} />
+        <span class="visually-hidden">Відкрити меню</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="menu on-field" id="menu" role="dialog" aria-modal="true" aria-label="Меню" hidden data-menu>
+  <div class="menu__top shell">
+    <a class="brand" href="#top" data-menu-link>
+      <Logo size={40} />
+      <span class="brand__name">Okten School</span>
+    </a>
+    <button class="menu-btn menu-btn--close" type="button" data-menu-close>
+      <Icon name="close" size={24} />
+      <span class="visually-hidden">Закрити меню</span>
+    </button>
+  </div>
+  <div class="menu__body shell">
+    <ul class="menu__list" role="list">
+      {nav.map((item) => <li><a class="menu__link" href={item.href} data-menu-link>{item.label}</a></li>)}
+      <li><FutureLink note={SOON} class="menu__link menu__link--soon">Про школу</FutureLink></li>
+      <li><FutureLink note={SOON} class="menu__link menu__link--soon">Російська версія</FutureLink></li>
+    </ul>
+    <div class="menu__contacts">
+      <a class="btn btn--tg btn--block" href={telegram.href} target="_blank" rel="noopener" data-rec="R-011">
+        <Icon name="telegram" size={20} /><span>Написати в Telegram</span>
+      </a>
+      {phones.map((p) => (
+        <a class="menu__phone" href={p.href}>
+          <span class="menu__phone-num">{p.display}</span>
+          <span class="menu__phone-city">{p.city}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</div>
