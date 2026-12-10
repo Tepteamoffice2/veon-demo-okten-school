@@ -2,10 +2,11 @@
 // Client logo (material from the client, 157×157 PNG → WebP). The wave sits on a paper disc: it is the start of the route.
 interface Props { size?: number; eager?: boolean; }
 const { size = 40, eager = false } = Astro.props;
+const B = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
 ---
 <span class="logo-disc" style={`--logo:${size}px`}>
   <picture>
-    <source type="image/webp" srcset="/img/okten-logo-80.webp 80w, /img/okten-logo-157.webp 157w" sizes={`${size}px`} />
-    <img src="/img/okten-logo-80.png" width={size} height={size} alt="" loading={eager ? "eager" : "lazy"} decoding="async" />
+    <source type="image/webp" srcset={`${B}img/okten-logo-80.webp 80w, ${B}img/okten-logo-157.webp 157w`} sizes={`${size}px`} />
+    <img src={`${B}img/okten-logo-80.png`} width={size} height={size} alt="" loading={eager ? "eager" : "lazy"} decoding="async" />
   </picture>
 </span>

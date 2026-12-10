@@ -21,7 +21,7 @@ const org = {
   "@context": "https://schema.org",
   "@type": "EducationalOrganization",
   name: "Okten School",
-  logo: "/img/okten-logo.png",
+  logo: import.meta.env.BASE_URL.replace(/\/?$/, "/") + "img/okten-logo.png",
   foundingDate: "2016",
   telephone: phones.map((p) => "+38" + p.display.replace(/\s/g, "")),
   email: email.display,
